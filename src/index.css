@@ -1,0 +1,100 @@
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap");
+@import "tailwindcss";
+
+@font-face {
+  font-family: "mileast";
+  src: url("/fonts/Mileast.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "delicatus";
+  src: url("/fonts/Delicatus.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@theme {
+  --font-sans: "'Space Mono', monospace";
+  --font-heading: "mileast", sans-serif;
+  --font-secondary: "delicatus", sans-serif;
+  --font-title: "Bebas Neue", sans-serif;
+  --color-white: #f5f3ee;
+  --color-black: #0a0a0a;
+  /* --color-white: "#0a0a0a";
+  --color-black: "#f5f3ee"; */
+}
+
+@layer base {
+  * {
+    @apply border-[oklch(0.922_0_0)] outline-[oklch(0.439_0_0)]/50;
+  }
+  body {
+    @apply bg-white text-black font-sans;
+  }
+  a,
+  button,
+  .pix {
+    @apply font-secondary!;
+  }
+  h1,
+  h2 {
+    @apply font-heading;
+  }
+}
+
+body {
+  scroll-behavior: smooth;
+}
+
+.spin-circle {
+  animation: spin 20s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.jack-section {
+  @apply lg:h-[110dvh] h-dvh overflow-hidden lg:translate-y-[-15%]! lg:mt-0 mt-20;
+
+  .center-text {
+    @apply absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 size-[9vw] flex justify-center items-center bg-[#ffffff1a] backdrop-blur-xl rounded-full;
+  }
+  .content {
+    @apply size-full absolute inset-0 object-cover;
+  }
+
+  img:first-of-type {
+    @apply size-[15vw];
+  }
+}
+
+@layer utilities {
+  .flex-center {
+    @apply flex justify-center items-center;
+  }
+
+  .col-center {
+    @apply flex flex-col justify-center items-center;
+  }
+
+  .abs-center {
+    @apply absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2;
+  }
+  .abs-x-center {
+    @apply absolute left-1/2 -translate-x-1/2;
+  }
+}
+
+::selection {
+  background-color: #e4d5b7;
+  color: #0a0a0a;
+}
